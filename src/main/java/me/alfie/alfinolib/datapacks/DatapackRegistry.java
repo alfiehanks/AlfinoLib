@@ -1,12 +1,10 @@
 package me.alfie.alfinolib.datapacks;
 
 import me.alfie.alfinolib.datapacks.server.ServerDatapackRegistry;
-import me.alfie.alfinolib.debug.datapack.TestDatapack;
 import net.minecraft.core.RegistryAccess;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;

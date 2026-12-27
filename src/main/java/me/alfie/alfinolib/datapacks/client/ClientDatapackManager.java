@@ -4,7 +4,6 @@ import me.alfie.alfinolib.AlfinoLib;
 import me.alfie.alfinolib.datapacks.DataMap;
 import me.alfie.alfinolib.datapacks.DatapackKey;
 import me.alfie.alfinolib.datapacks.Datapacks;
-import me.alfie.alfinolib.datapacks.server.ServerDatapackRegistry;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;

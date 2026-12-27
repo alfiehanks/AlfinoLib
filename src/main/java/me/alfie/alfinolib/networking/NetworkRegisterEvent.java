@@ -1,7 +1,6 @@
 package me.alfie.alfinolib.networking;
 
 import me.alfie.alfinolib.networking.codec.StreamCodec;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.bus.api.Event;

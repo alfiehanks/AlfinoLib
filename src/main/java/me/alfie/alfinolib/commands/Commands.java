@@ -1,19 +1,13 @@
 package me.alfie.alfinolib.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import me.alfie.alfinolib.datapacks.Datapacks;
-import me.alfie.alfinolib.datapacks.SyncClientDatapackPacket;
-import me.alfie.alfinolib.datapacks.client.ClientDatapackManager;
-import me.alfie.alfinolib.datapacks.server.ServerDatapackManager;
 import me.alfie.alfinolib.debug.RequestClientTestPacket;
 import net.minecraft.commands.CommandSourceStack;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class Commands {
 

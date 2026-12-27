@@ -1,7 +1,6 @@
 package me.alfie.alfinolib.datapacks;
 
 
-import me.alfie.alfinolib.datapacks.server.ServerDatapackRegistry;
 import me.alfie.alfinolib.networking.codec.StreamCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 

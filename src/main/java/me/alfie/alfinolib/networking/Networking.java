@@ -1,23 +1,17 @@
 package me.alfie.alfinolib.networking;
 
 import com.mojang.logging.LogUtils;
-import io.netty.buffer.ByteBuf;
-import me.alfie.alfinolib.AlfinoLib;
 import me.alfie.alfinolib.networking.codec.StreamCodec;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModLoader;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import org.slf4j.Logger;
-
-import java.util.function.Supplier;
 
 /**
  * Main networking class
