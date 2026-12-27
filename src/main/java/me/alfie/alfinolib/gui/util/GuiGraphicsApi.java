@@ -5,8 +5,8 @@ import me.alfie.alfinolib.gui.GuiGraphicsX;
 import me.alfie.alfinolib.util.ResourceId;
 import net.minecraft.client.gui.Font;
 //? if >=26.1 {
-/*import net.minecraft.client.renderer.RenderPipelines;
-*///?}
+import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -31,13 +31,13 @@ public final class GuiGraphicsApi {
      */
     public static void blit(GuiGraphicsX gx, ResourceId resourceId, int x, int y, int width, int height) {
         //? if >=26.1 {
-        /*gx.graphics().blit(RenderPipelines.GUI_TEXTURED,
+        gx.graphics().blit(RenderPipelines.GUI_TEXTURED,
                 resourceId.mc(),
                 x, y,
-        *///?} else {
-        gx.graphics().blit(resourceId.mc(),
+        //?} else {
+        /*gx.graphics().blit(resourceId.mc(),
                 x, y,
-        //?}
+        *///?}
                 0f, 0f,
                 width, height,
                 width, height);
@@ -70,10 +70,10 @@ public final class GuiGraphicsApi {
      */
     public static void text(GuiGraphicsX gx, Font font, Component component, int x, int y, boolean dropShadow) {
         //? if >=26.1 {
-        /*gx.graphics().text(font, component, x, y, Color.WHITE.getRGB(), dropShadow);
-        *///?} else {
-        gx.graphics().drawString(font, component, x, y, Color.WHITE.getRGB(), dropShadow);
-        //?}
+        gx.graphics().text(font, component, x, y, Color.WHITE.getRGB(), dropShadow);
+        //?} else {
+        /*gx.graphics().drawString(font, component, x, y, Color.WHITE.getRGB(), dropShadow);
+        *///?}
     }
 
     /**
@@ -86,12 +86,12 @@ public final class GuiGraphicsApi {
      */
     public static void itemStack(GuiGraphicsX gx, ItemStack stack, Font font, int x, int y) {
         //? if >=26.1 {
-        /*gx.graphics().item(stack, x, y);
+        gx.graphics().item(stack, x, y);
         gx.graphics().itemDecorations(font, stack, x, y);
-        *///?} else {
-        gx.graphics().renderItem(stack, x, y);
+        //?} else {
+        /*gx.graphics().renderItem(stack, x, y);
         gx.graphics().renderItemDecorations(font, stack, x, y);
-        //?}
+        *///?}
     }
 
     /**
@@ -107,10 +107,10 @@ public final class GuiGraphicsApi {
         itemStack(gx, stack, font, x, y);
         if (mousePos.isOver(x, y, 16, 16)) {
             //? if >=26.1 {
-            /*gx.graphics().setTooltipForNextFrame(font, stack, mousePos.x(), mousePos.y());
-            *///?} else {
-            gx.graphics().renderTooltip(font, stack, mousePos.x(), mousePos.y());
-            //?}
+            gx.graphics().setTooltipForNextFrame(font, stack, mousePos.x(), mousePos.y());
+            //?} else {
+            /*gx.graphics().renderTooltip(font, stack, mousePos.x(), mousePos.y());
+            *///?}
         }
     }
 

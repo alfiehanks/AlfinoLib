@@ -30,7 +30,7 @@ public interface StreamCodec<B extends ByteBuf, V> {
     }
 
     //? if >=1.21.1 {
-    /*/^* Return a net.minecraft.network.codec.StreamCodec<B,V> based on this API StreamCodec.^/
+    /** Return a net.minecraft.network.codec.StreamCodec<B,V> based on this API StreamCodec.*/
     default net.minecraft.network.codec.StreamCodec<B, V> toMinecraftStreamCodec() {
         return net.minecraft.network.codec.StreamCodec.of(this::encode, this::decode);
     }
@@ -38,7 +38,7 @@ public interface StreamCodec<B extends ByteBuf, V> {
     static <B extends ByteBuf, T> StreamCodec<B, T> toApiStreamCodec(net.minecraft.network.codec.StreamCodec<? super B, T> codec) {
         return StreamCodec.of(codec::encode, codec::decode);
     }
-    *///?}
+    //?}
 
     /** Narrows the buffer type. Safe when {@code O} is a subtype of {@code B}. */
     @SuppressWarnings("unchecked")

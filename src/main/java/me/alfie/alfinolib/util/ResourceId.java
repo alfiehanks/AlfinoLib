@@ -1,12 +1,12 @@
 package me.alfie.alfinolib.util;
 
 //? if >= 26.1 {
-    /*import net.minecraft.resources.Identifier;
-*///?} else {
+    import net.minecraft.resources.Identifier;
+//?} else {
 
-  import net.minecraft.resources.ResourceLocation;
+  /*import net.minecraft.resources.ResourceLocation;
 
-//?}
+*///?}
 
 
 /**
@@ -16,14 +16,14 @@ package me.alfie.alfinolib.util;
 public record ResourceId(String namespace, String path) {
 
     //? if >= 26.1 {
-        /*public Identifier mc() {
+        public Identifier mc() {
             return Identifier.fromNamespaceAndPath(namespace, path);
         }
-    *///?} else {
-        public ResourceLocation mc() {
+    //?} else {
+        /*public ResourceLocation mc() {
             return ResourceLocation.fromNamespaceAndPath(namespace, path);
         }
-    //?}
+    *///?}
 
 
     public String toString() {

@@ -6,14 +6,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 //? if >=26.1 {
-/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
-*///?} else {
-import net.minecraft.client.gui.GuiGraphics;
-//?}
+//?} else {
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 
 /**
  * A cross-platform, cross-version AbstractContainerScreen with stable method names/signatures.
@@ -31,13 +31,24 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
      */
     public CommonAbstractContainerScreen(T menu, Inventory inventory, Component title, int imageWidth, int imageHeight) {
         //? if >=26.1 {
-        /*super(menu, inventory, title, imageWidth, imageHeight);
-        *///?} else {
-        super(menu, inventory, title);
+        super(menu, inventory, title, imageWidth, imageHeight);
+        //?} else {
+        /*super(menu, inventory, title);
         this.imageWidth = imageWidth;
         this.imageHeight = imageHeight;
-        //?}
+        *///?}
     }
+
+    //? if >=26.3 {
+    /*//26.3 old methods point to new method names because we love renaming things for no reason
+    public int getGuiLeft() {
+        return getLeftPos();
+    }
+
+    public int getGuiTop() {
+        return getTopPos();
+    }
+    *///?}
 
     //Common render calls
 
@@ -46,20 +57,8 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
     > 26.1 = extractBackground
      */
     //? if >=26.1 {
-    /*@Override
-    public final void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(new GuiGraphicsX(graphics), new MousePos(mouseX, mouseY), partialTick);
-    }
-
-    /^*
-     * Common renderBackground method.
-     ^/
-    public void renderBackground(GuiGraphicsX gx, MousePos mousePos, float partialTick) {
-        super.extractBackground(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
-    }
-    *///?} else {
     @Override
-    protected final void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
+    public final void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(new GuiGraphicsX(graphics), new MousePos(mouseX, mouseY), partialTick);
     }
 
@@ -67,28 +66,28 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
      * Common renderBackground method.
      */
     public void renderBackground(GuiGraphicsX gx, MousePos mousePos, float partialTick) {
+        super.extractBackground(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
     }
-    //?}
+    //?} else {
+    /*@Override
+    protected final void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
+        renderBackground(new GuiGraphicsX(graphics), new MousePos(mouseX, mouseY), partialTick);
+    }
+
+    /^*
+     * Common renderBackground method.
+     ^/
+    public void renderBackground(GuiGraphicsX gx, MousePos mousePos, float partialTick) {
+    }
+    *///?}
 
     /*
     < 26.1 = render
     > 26.1 = extractRenderState
      */
     //? if >=26.1 {
-    /*@Override
-    public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        render(new GuiGraphicsX(graphics), new MousePos(mouseX, mouseY), partialTick);
-    }
-
-    /^*
-     * Common render method.
-     ^/
-    public void render(GuiGraphicsX gx, MousePos mousePos, float partialTick) {
-        super.extractRenderState(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
-    }
-    *///?} else {
     @Override
-    public final void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         render(new GuiGraphicsX(graphics), new MousePos(mouseX, mouseY), partialTick);
     }
 
@@ -96,29 +95,29 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
      * Common render method.
      */
     public void render(GuiGraphicsX gx, MousePos mousePos, float partialTick) {
+        super.extractRenderState(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
+    }
+    //?} else {
+    /*@Override
+    public final void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        render(new GuiGraphicsX(graphics), new MousePos(mouseX, mouseY), partialTick);
+    }
+
+    /^*
+     * Common render method.
+     ^/
+    public void render(GuiGraphicsX gx, MousePos mousePos, float partialTick) {
         super.render(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
     }
-    //?}
+    *///?}
 
     /*
     < 26.1 = renderLabels
     > 26.1 = extractLabels
      */
     //? if >=26.1 {
-    /*@Override
-    protected final void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        renderLabels(new GuiGraphicsX(graphics), new MousePos(mouseX, mouseY));
-    }
-
-    /^*
-     * Common renderLabels method.
-     ^/
-    public void renderLabels(GuiGraphicsX gx, MousePos mousePos) {
-        super.extractLabels(gx.graphics(), mousePos.x(), mousePos.y());
-    }
-    *///?} else {
     @Override
-    protected final void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+    protected final void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         renderLabels(new GuiGraphicsX(graphics), new MousePos(mouseX, mouseY));
     }
 
@@ -126,9 +125,21 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
      * Common renderLabels method.
      */
     public void renderLabels(GuiGraphicsX gx, MousePos mousePos) {
+        super.extractLabels(gx.graphics(), mousePos.x(), mousePos.y());
+    }
+    //?} else {
+    /*@Override
+    protected final void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        renderLabels(new GuiGraphicsX(graphics), new MousePos(mouseX, mouseY));
+    }
+
+    /^*
+     * Common renderLabels method.
+     ^/
+    public void renderLabels(GuiGraphicsX gx, MousePos mousePos) {
         super.renderLabels(gx.graphics(), mousePos.x(), mousePos.y());
     }
-    //?}
+    *///?}
 
     /*
     Mouse events:
@@ -137,7 +148,7 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
     Users can also implement ScreenEventListener into other GUI helper classes for common mouse event handling.
      */
     //? if >=26.1 {
-    /*@Override
+    @Override
     public final boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         return onMouseClick(new MousePos((int) event.x(), (int) event.y()), event.button(), event.modifiers());
     }
@@ -169,8 +180,8 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
         return super.mouseReleased(new MouseButtonEvent(mousePos.x(), mousePos.y(),
                 new MouseButtonInfo(button, 0)));
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public final boolean mouseClicked(double mouseX, double mouseY, int button) {
         return onMouseClick(new MousePos((int) mouseX, (int) mouseY), button);
     }
@@ -199,11 +210,11 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
     public boolean onMouseRelease(MousePos mousePos, int button) {
         return super.mouseReleased(mousePos.x(), mousePos.y(), button);
     }
-    //?}
+    *///?}
 
 
     //? if >=1.21.1 {
-    /*@Override
+    @Override
     public final boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
         return onMouseScrolled(new MousePos((int) x, (int) y), scrollY);
     }
@@ -212,8 +223,8 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
     public boolean onMouseScrolled(MousePos mousePos, double scrollY) {
         return super.mouseScrolled(mousePos.x(), mousePos.y(), 0, scrollY);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public final boolean mouseScrolled(double x, double y, double scrollY) {
         return onMouseScrolled(new MousePos((int) x, (int) y), scrollY);
     }
@@ -222,15 +233,23 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
     public boolean onMouseScrolled(MousePos mousePos, double scrollY) {
         return super.mouseScrolled(mousePos.x(), mousePos.y(), scrollY);
     }
-    //?}
+    *///?}
 
     //Keyboard events
 
-    //? if >=26.1 {
+    //? if >=26.3 {
     /*@Override
+    public final boolean keyPressed(KeyEvent event) {
+        return onKeyPress(event.key(), event.keycode(), event.modifiers());
+    }
+    *///?} elif >=26.1 {
+    @Override
     public final boolean keyPressed(KeyEvent event) {
         return onKeyPress(event.key(), event.scancode(), event.modifiers());
     }
+    //?}
+
+    //? if >=26.1 {
 
     @Override
     public boolean onKeyPress(int keyCode, int scanCode, int modifiers) {
@@ -242,18 +261,18 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
         return onCharTyped((char) event.codepoint(), 0);
     }
 
-    /^*
+    /**
      * Note: NeoForge 26.1 does not use modifiers - modifiers is ignored in this version.
      * @param codePoint Character typed
      * @param modifiers Modifiers i.e shift
      * @return true if press captured
-     ^/
+     */
     @Override
     public boolean onCharTyped(char codePoint, int modifiers) {
         return super.charTyped(new CharacterEvent(codePoint));
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public final boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         return onKeyPress(keyCode, scanCode, modifiers);
     }
@@ -268,14 +287,14 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
         return onCharTyped(codePoint, modifiers);
     }
 
-    /**
+    /^*
      * @param codePoint Character typed
      * @param modifiers Modifiers i.e shift
      * @return true if press captured
-     */
+     ^/
     @Override
     public boolean onCharTyped(char codePoint, int modifiers) {
         return super.charTyped(codePoint, modifiers);
     }
-    //?}
+    *///?}
 }

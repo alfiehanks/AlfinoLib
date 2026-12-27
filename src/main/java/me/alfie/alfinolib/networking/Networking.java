@@ -5,7 +5,7 @@ import me.alfie.alfinolib.networking.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 //? if >=26.1 {
-/*import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModLoader;
@@ -13,7 +13,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
-*///?} elif 1.21.1 {
+//?} elif 1.21.1 {
 /*import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.bus.api.IEventBus;
@@ -22,7 +22,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 *///?} elif 1.20.1 {
-import io.netty.buffer.ByteBuf;
+/*import io.netty.buffer.ByteBuf;
 import me.alfie.alfinolib.AlfinoLib;
 import me.alfie.alfinolib.util.ResourceId;
 import net.minecraft.network.FriendlyByteBuf;
@@ -35,7 +35,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 import java.util.function.Supplier;
-//?}
+*///?}
 
 /**
  * Main networking class
@@ -45,7 +45,7 @@ public final class Networking {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     //? if >=26.1 {
-    /*public enum Side {
+    public enum Side {
         CLIENT,
         SERVER
     }
@@ -75,7 +75,7 @@ public final class Networking {
 
         Networking.LOGGER.info("Registered packet for {} on {}", type.id(), playToSide.name());
     }
-    *///?} elif 1.21.1 {
+    //?} elif 1.21.1 {
     /*public enum Side {
         CLIENT,
         SERVER
@@ -107,7 +107,7 @@ public final class Networking {
         Networking.LOGGER.info("Registered packet for {} on {}", type.id(), playToSide.name());
     }
     *///?} elif 1.20.1 {
-    private static final String PROTOCOL_VERSION = "1";
+    /*private static final String PROTOCOL_VERSION = "1";
     public static final SimpleChannel INSTANCE = NetworkRegistry.newSimpleChannel(
             new ResourceId(AlfinoLib.MODID, "main").mc(),
             () -> PROTOCOL_VERSION,
@@ -145,12 +145,12 @@ public final class Networking {
         contextSupplier.get().setPacketHandled(true);
     }
 
-    /**
+    /^*
      * Forge expects the packet's codec as {@code <Packet, Buffer>}, however, StreamCodec uses {@code <Buffer, Packet>}
      * This interface is used internally to wrap the packet's StreamCodec.
      * @param <B>
      * @param <P>
-     */
+     ^/
     private interface PacketCodec<P extends NetworkPacket<P>, B extends ByteBuf> {
         void encode(P packet, B buf);
         P decode(B buf);
@@ -162,7 +162,7 @@ public final class Networking {
             };
         }
     }
-    //?}
+    *///?}
 
     //Setup
     /**
@@ -174,14 +174,14 @@ public final class Networking {
     }
 
     //? if >=1.21.1 {
-    /*private static void postNetworkRegisterEvent(RegisterPayloadHandlersEvent event) {
+    private static void postNetworkRegisterEvent(RegisterPayloadHandlersEvent event) {
         Networking.LOGGER.debug("Listening for packet registrations...");
         ModLoader.postEvent(new NetworkRegisterEvent(Networking::registerPacket, event.registrar("1")));
     }
-    *///?} else {
-    private static void postNetworkRegisterEvent(FMLCommonSetupEvent event) {
+    //?} else {
+    /*private static void postNetworkRegisterEvent(FMLCommonSetupEvent event) {
         Networking.LOGGER.debug("Listening for packet registrations...");
         ModLoader.get().postEvent(new NetworkRegisterEvent(Networking::registerPacket));
     }
-    //?}
+    *///?}
 }

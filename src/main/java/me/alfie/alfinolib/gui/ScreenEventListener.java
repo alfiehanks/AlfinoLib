@@ -5,10 +5,10 @@ import me.alfie.alfinolib.gui.util.MousePos;
 public interface ScreenEventListener {
 
     //? if >=26.1 {
-    /*default boolean onMouseClick(MousePos mousePos, int button, int modifiers) {
-    *///?} else {
-    default boolean onMouseClick(MousePos mousePos, int button) {
-    //?}
+    default boolean onMouseClick(MousePos mousePos, int button, int modifiers) {
+    //?} else {
+    /*default boolean onMouseClick(MousePos mousePos, int button) {
+    *///?}
         return false;
     }
 

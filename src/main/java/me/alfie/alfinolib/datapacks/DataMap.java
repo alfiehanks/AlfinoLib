@@ -2,10 +2,10 @@ package me.alfie.alfinolib.datapacks;
 
 import me.alfie.alfinolib.networking.codec.StreamCodec;
 //? if >=1.21.1 {
-/*import net.minecraft.network.RegistryFriendlyByteBuf;
-*///?} else {
-import net.minecraft.network.FriendlyByteBuf;
-//?}
+import net.minecraft.network.RegistryFriendlyByteBuf;
+//?} else {
+/*import net.minecraft.network.FriendlyByteBuf;
+*///?}
 
 import java.util.Collections;
 import java.util.HashMap;
@@ -14,12 +14,12 @@ import java.util.Map;
 public record DataMap(Map<DatapackKey<?>, Object> map) {
 
     //? if >=1.21.1 {
-    /*public static final StreamCodec<RegistryFriendlyByteBuf, DataMap> STREAM_CODEC =
+    public static final StreamCodec<RegistryFriendlyByteBuf, DataMap> STREAM_CODEC =
             StreamCodec.of(DataMap::encode, DataMap::decode);
-    *///?} else {
-    public static final StreamCodec<FriendlyByteBuf, DataMap> STREAM_CODEC =
+    //?} else {
+    /*public static final StreamCodec<FriendlyByteBuf, DataMap> STREAM_CODEC =
             StreamCodec.of(DataMap::encode, DataMap::decode);
-    //?}
+    *///?}
 
     public DataMap {
         map = Collections.unmodifiableMap(map);
@@ -32,10 +32,10 @@ public record DataMap(Map<DatapackKey<?>, Object> map) {
 
     @SuppressWarnings("unchecked")
     //? if >=1.21.1 {
-    /*public static <T> void encode(RegistryFriendlyByteBuf buf, DataMap dataMap) {
-    *///?} else {
-    public static <T> void encode(FriendlyByteBuf buf, DataMap dataMap) {
-    //?}
+    public static <T> void encode(RegistryFriendlyByteBuf buf, DataMap dataMap) {
+    //?} else {
+    /*public static <T> void encode(FriendlyByteBuf buf, DataMap dataMap) {
+    *///?}
         //Encode server-side
 
         buf.writeInt(dataMap.map().size());
@@ -50,19 +50,19 @@ public record DataMap(Map<DatapackKey<?>, Object> map) {
             DatapackDefinition<T> definition = DatapackRegistry.get(key);
 
             //? if >=1.21.1 {
-            /*StreamCodec<RegistryFriendlyByteBuf, T> streamCodec = definition.streamCodec();
-            *///?} else {
-            StreamCodec<FriendlyByteBuf, T> streamCodec = definition.streamCodec();
-            //?}
+            StreamCodec<RegistryFriendlyByteBuf, T> streamCodec = definition.streamCodec();
+            //?} else {
+            /*StreamCodec<FriendlyByteBuf, T> streamCodec = definition.streamCodec();
+            *///?}
             streamCodec.encode(buf, value);
         }
     }
 
     //? if >=1.21.1 {
-    /*public static DataMap decode(RegistryFriendlyByteBuf buf) {
-    *///?} else {
-    public static DataMap decode(FriendlyByteBuf buf) {
-    //?}
+    public static DataMap decode(RegistryFriendlyByteBuf buf) {
+    //?} else {
+    /*public static DataMap decode(FriendlyByteBuf buf) {
+    *///?}
         //Decode client-side
 
         int size = buf.readInt();
@@ -73,10 +73,10 @@ public record DataMap(Map<DatapackKey<?>, Object> map) {
             DatapackDefinition<?> definition = DatapackRegistry.get(datapackKey);
 
             //? if >=1.21.1 {
-            /*StreamCodec<RegistryFriendlyByteBuf, ?> streamCodec = definition.streamCodec();
-            *///?} else {
-            StreamCodec<FriendlyByteBuf, ?> streamCodec = definition.streamCodec();
-            //?}
+            StreamCodec<RegistryFriendlyByteBuf, ?> streamCodec = definition.streamCodec();
+            //?} else {
+            /*StreamCodec<FriendlyByteBuf, ?> streamCodec = definition.streamCodec();
+            *///?}
 
             try {
                 Object value = streamCodec.decode(buf);

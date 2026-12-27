@@ -7,8 +7,8 @@ plugins {
     id 'idea'
 
     // Both come from ModDevGradle, only one is applied per version
-    id 'net.neoforged.moddev' version '2.0.141' apply false
-    id 'net.neoforged.moddev.legacyforge' version '2.0.141' apply false
+    id 'net.neoforged.moddev' version '2.0.147' apply false
+    id 'net.neoforged.moddev.legacyforge' version '2.0.147' apply false
 }
 
 

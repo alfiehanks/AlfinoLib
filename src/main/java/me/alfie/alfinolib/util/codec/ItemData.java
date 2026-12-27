@@ -3,21 +3,21 @@ package me.alfie.alfinolib.util.codec;
 import com.mojang.serialization.Codec;
 import me.alfie.alfinolib.networking.codec.StreamCodec;
 //? if >=1.21.1 {
-/*import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-*///?} else {
-import net.minecraft.nbt.CompoundTag;
+//?} else {
+/*import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 
 import java.util.Objects;
-//?}
+*///?}
 
 /**
  * Version-abstracted item extra data. On 1.20.1 this wraps NBT; on 1.21.1+ it wraps DataComponentPatch.
  * Method signatures and static field names are kept identical across branches.
  */
 //? if >=1.21.1 {
-/*public record ItemData(DataComponentPatch components) {
+public record ItemData(DataComponentPatch components) {
 
     public static final Codec<ItemData> CODEC = DataComponentPatch.CODEC.xmap(ItemData::new, ItemData::components);
 
@@ -34,8 +34,8 @@ import java.util.Objects;
         return new ItemData(DataComponentPatch.EMPTY);
     }
 }
-*///?} else {
-public record ItemData(CompoundTag tag) {
+//?} else {
+/*public record ItemData(CompoundTag tag) {
 
     public static final Codec<ItemData> CODEC = CompoundTag.CODEC.xmap(ItemData::new, ItemData::tag);
 
@@ -52,4 +52,4 @@ public record ItemData(CompoundTag tag) {
         return new ItemData(new CompoundTag());
     }
 }
-//?}
+*///?}

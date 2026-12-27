@@ -8,16 +8,16 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 //? if >=26.1 {
-/*import net.minecraft.core.Holder;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-*///?} elif 1.21.1 {
+//?} elif 1.21.1 {
 /*import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 *///?} elif 1.20.1 {
-import net.minecraft.resources.ResourceLocation;
+/*import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.registries.ForgeRegistries;
-//?}
+*///?}
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,18 +39,18 @@ public sealed interface ItemCostIngredient
     // ---- codecs ----
 
     //? if >=26.1 {
-    /*Codec<Item> ITEM_CODEC = BuiltInRegistries.ITEM.byNameCodec();
+    Codec<Item> ITEM_CODEC = BuiltInRegistries.ITEM.byNameCodec();
     Codec<TagKey<Item>> TAG_KEY_CODEC = Identifier.CODEC
             .xmap(rl -> TagKey.create(Registries.ITEM, rl), TagKey::location);
-    *///?} elif 1.21.1 {
+    //?} elif 1.21.1 {
     /*Codec<Item> ITEM_CODEC = BuiltInRegistries.ITEM.byNameCodec();
     Codec<TagKey<Item>> TAG_KEY_CODEC = ResourceLocation.CODEC
             .xmap(rl -> TagKey.create(Registries.ITEM, rl), TagKey::location);
     *///?} elif 1.20.1 {
-    Codec<Item> ITEM_CODEC = ForgeRegistries.ITEMS.getCodec();
+    /*Codec<Item> ITEM_CODEC = ForgeRegistries.ITEMS.getCodec();
     Codec<TagKey<Item>> TAG_KEY_CODEC = ResourceLocation.CODEC
             .xmap(rl -> TagKey.create(Registries.ITEM, rl), TagKey::location);
-    //?}
+    *///?}
 
     /**
      * Inlinable map codec — the three keys ("item", "items", "tag") are written directly
@@ -92,7 +92,7 @@ public sealed interface ItemCostIngredient
     };
 
     //? if >=26.1 {
-    /*StreamCodec<FriendlyByteBuf, ItemCostIngredient> STREAM_CODEC = StreamCodec.of(
+    StreamCodec<FriendlyByteBuf, ItemCostIngredient> STREAM_CODEC = StreamCodec.of(
             (buf, ingredient) -> {
                 if (ingredient instanceof SingleItem s) {
                     buf.writeByte(0);
@@ -125,7 +125,7 @@ public sealed interface ItemCostIngredient
                 throw new IllegalStateException("Unknown ingredient type byte: " + type);
             }
     );
-    *///?} elif 1.21.1 {
+    //?} elif 1.21.1 {
     /*StreamCodec<FriendlyByteBuf, ItemCostIngredient> STREAM_CODEC = StreamCodec.of(
             (buf, ingredient) -> {
                 if (ingredient instanceof SingleItem s) {
@@ -162,7 +162,7 @@ public sealed interface ItemCostIngredient
             }
     );
     *///?} elif 1.20.1 {
-    StreamCodec<FriendlyByteBuf, ItemCostIngredient> STREAM_CODEC = StreamCodec.of(
+    /*StreamCodec<FriendlyByteBuf, ItemCostIngredient> STREAM_CODEC = StreamCodec.of(
             (buf, ingredient) -> {
                 if (ingredient instanceof SingleItem s) {
                     buf.writeByte(0);
@@ -197,5 +197,5 @@ public sealed interface ItemCostIngredient
                 throw new IllegalStateException("Unknown ingredient type byte: " + type);
             }
     );
-    //?}
+    *///?}
 }

@@ -9,20 +9,20 @@ import me.alfie.alfinolib.networking.Networking;
 import me.alfie.alfinolib.networking.codec.StreamCodec;
 import net.minecraft.network.chat.Component;
 //? if >=1.21.1 {
-/*import me.alfie.alfinolib.util.ResourceId;
+import me.alfie.alfinolib.util.ResourceId;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-*///?} else {
-import net.minecraft.client.Minecraft;
+//?} else {
+/*import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
-//?}
+*///?}
 
 public record RequestClientTestPacket() implements NetworkPacket<RequestClientTestPacket> {
 
     //? if >=1.21.1 {
-    /*public static final Type<RequestClientTestPacket> TYPE = new Type<>(
+    public static final Type<RequestClientTestPacket> TYPE = new Type<>(
             new ResourceId(AlfinoLib.MODID, "request_client_test").mc());
     @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
 
@@ -39,8 +39,8 @@ public record RequestClientTestPacket() implements NetworkPacket<RequestClientTe
     public static void register(NetworkRegisterEvent event) {
         event.register(Networking.Side.CLIENT, RequestClientTestPacket.TYPE, RequestClientTestPacket.STREAM_CODEC);
     }
-    *///?} else {
-    public static final StreamCodec<FriendlyByteBuf, RequestClientTestPacket> STREAM_CODEC =
+    //?} else {
+    /*public static final StreamCodec<FriendlyByteBuf, RequestClientTestPacket> STREAM_CODEC =
             StreamCodec.unit(new RequestClientTestPacket());
 
     @Override
@@ -53,5 +53,5 @@ public record RequestClientTestPacket() implements NetworkPacket<RequestClientTe
     public static void register(NetworkRegisterEvent event) {
         event.register(RequestClientTestPacket.class, RequestClientTestPacket.STREAM_CODEC);
     }
-    //?}
+    *///?}
 }
