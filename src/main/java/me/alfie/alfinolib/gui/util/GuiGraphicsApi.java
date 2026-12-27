@@ -5,8 +5,11 @@ import me.alfie.alfinolib.gui.GuiGraphicsX;
 import me.alfie.alfinolib.util.ResourceId;
 import net.minecraft.client.gui.Font;
 //? if >=26.1 {
-/*import net.minecraft.client.renderer.RenderPipelines;
-*///?}
+/*import com.mojang.blaze3d.platform.cursor.CursorTypes;
+import net.minecraft.client.renderer.RenderPipelines;
+*///?} else {
+import com.mojang.blaze3d.systems.RenderSystem;
+//?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -144,5 +147,112 @@ public final class GuiGraphicsApi {
         int index = (int) ((currentTime / speed) % list.size());
 
         return list.get(index);
+    }
+
+    // ---- Pose ----
+
+    public static void pushPose(GuiGraphicsX gx) {
+        //? if >=26.1 {
+        /*gx.graphics().pose().pushMatrix();
+        *///?} else {
+        gx.graphics().pose().pushPose();
+        //?}
+    }
+
+    public static void popPose(GuiGraphicsX gx) {
+        //? if >=26.1 {
+        /*gx.graphics().pose().popMatrix();
+        *///?} else {
+        gx.graphics().pose().popPose();
+        //?}
+    }
+
+    /**
+     * The pose is 2D from 26.1, so z is ignored there.
+     */
+    public static void translate(GuiGraphicsX gx, float x, float y, float z) {
+        //? if >=26.1 {
+        /*gx.graphics().pose().translate(x, y);
+        *///?} else {
+        gx.graphics().pose().translate(x, y, z);
+        //?}
+    }
+
+    public static void scale(GuiGraphicsX gx, float scale) {
+        //? if >=26.1 {
+        /*gx.graphics().pose().scale(scale);
+        *///?} else {
+        gx.graphics().pose().scale(scale, scale, 1);
+        //?}
+    }
+
+    // ---- Drawing ----
+
+    /**
+     * Draws a texture multiplied by a color.
+     * @param color ARGB color. Before 26.1 the alpha is ignored.
+     */
+    public static void blitTinted(GuiGraphicsX gx, ResourceId texture, int x, int y, int width, int height, int color) {
+        //? if >=26.1 {
+        /*gx.graphics().blit(RenderPipelines.GUI_TEXTURED, texture.mc(), x, y, 0, 0, width, height, width, height, color);
+        *///?} else {
+        float r = ((color >> 16) & 0xFF) / 255f;
+        float g = ((color >> 8) & 0xFF) / 255f;
+        float b = (color & 0xFF) / 255f;
+        gx.graphics().setColor(r, g, b, 1f);
+        blit(gx, texture, x, y, width, height);
+        gx.graphics().setColor(1f, 1f, 1f, 1f);
+        //?}
+    }
+
+    /**
+     * Draws a texture that has see-through parts.
+     */
+    public static void blitBlended(GuiGraphicsX gx, ResourceId texture, int x, int y, int width, int height) {
+        //? if >=26.1 {
+        /*blit(gx, texture, x, y, width, height);
+        *///?} else {
+        RenderSystem.enableBlend();
+        blit(gx, texture, x, y, width, height);
+        RenderSystem.disableBlend();
+        //?}
+    }
+
+    /**
+     * Draws a sprite stretched to the size with nine-slice scaling.
+     */
+    public static void blitNineSlice(GuiGraphicsX gx, NineSliceSprite sprite, int x, int y, int width, int height) {
+        //? if >=26.1 {
+        /*gx.graphics().blitSprite(RenderPipelines.GUI_TEXTURED, sprite.sprite().mc(), x, y, width, height);
+        *///?} elif 1.21.1 {
+        /*gx.graphics().blitSprite(sprite.sprite().mc(), x, y, width, height);
+        *///?} elif 1.20.1 {
+        gx.graphics().blitNineSliced(sprite.legacyTexture().mc(), x, y, width, height,
+                sprite.legacyBorder(), sprite.legacyWidth(), sprite.legacyHeight(), sprite.legacyU(), sprite.legacyV());
+        //?}
+    }
+
+    /**
+     * Draws an item tooltip that ignores the current pose and scissor area.
+     */
+    public static void renderItemTooltip(GuiGraphicsX gx, Font font, ItemStack stack, MousePos mousePos) {
+        //? if >=26.1 {
+        /*gx.graphics().setTooltipForNextFrame(font, stack, mousePos.x(), mousePos.y());
+        *///?} else {
+        gx.graphics().pose().pushPose();
+        gx.graphics().pose().setIdentity();
+        RenderSystem.disableScissor();
+        gx.graphics().renderTooltip(font, stack, mousePos.x(), mousePos.y());
+        gx.graphics().pose().popPose();
+        //?}
+    }
+
+    /**
+     * Shows the pointing hand cursor this frame. Does nothing before 26.1, which can't change the cursor.
+     */
+    public static void usePointerCursor(GuiGraphicsX gx) {
+        //? if >=26.1 {
+        /*gx.graphics().requestCursor(CursorTypes.POINTING_HAND);
+        *///?}
     }
 }
