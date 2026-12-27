@@ -100,9 +100,23 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
     public void render(GuiGraphicsX gx, MousePos mousePos, float partialTick) {
         super.extractRenderState(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
     }
+    *///?} elif 1.21.1 {
+    /*@Override
+    public final void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        render(new GuiGraphicsX(graphics), new MousePos(mouseX, mouseY), partialTick);
+    }
+
+    /^*
+     * Common render method.
+     ^/
+    public void render(GuiGraphicsX gx, MousePos mousePos, float partialTick) {
+        super.render(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
+    }
     *///?} else {
     @Override
     public final void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        // Darkens the world behind the screen, which Minecraft only does by itself from 1.20.2
+        renderBackground(graphics);
         render(new GuiGraphicsX(graphics), new MousePos(mouseX, mouseY), partialTick);
     }
 
