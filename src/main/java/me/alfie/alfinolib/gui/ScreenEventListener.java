@@ -25,6 +25,8 @@ public interface ScreenEventListener {
 
     default boolean onKeyPress(int keyCode, int scanCode, int modifiers) { return false; }
 
+    default boolean onKeyRelease(int keyCode, int scanCode, int modifiers) { return false; }
+
     default boolean onCharTyped(char codePoint, int modifiers) { return false; }
 
 }
