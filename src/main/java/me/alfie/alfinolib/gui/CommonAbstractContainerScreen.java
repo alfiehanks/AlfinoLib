@@ -1,6 +1,7 @@
 package me.alfie.alfinolib.gui;
 
 import me.alfie.alfinolib.gui.util.MousePos;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -304,6 +305,74 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
     @Override
     public boolean onCharTyped(char codePoint, int modifiers) {
         return super.charTyped(codePoint, modifiers);
+    }
+    //?}
+
+    //? if >=26.3 {
+    /*@Override
+    public final boolean keyReleased(KeyEvent event) {
+        return onKeyRelease(event.key(), event.keycode(), event.modifiers());
+    }
+
+    @Override
+    public boolean onKeyRelease(int keyCode, int scanCode, int modifiers) {
+        return super.keyReleased(new KeyEvent(keyCode, scanCode, modifiers));
+    }
+    *///?} elif >=26.1 {
+    /*@Override
+    public final boolean keyReleased(KeyEvent event) {
+        return onKeyRelease(event.key(), event.scancode(), event.modifiers());
+    }
+
+    @Override
+    public boolean onKeyRelease(int keyCode, int scanCode, int modifiers) {
+        return super.keyReleased(new KeyEvent(keyCode, scanCode, modifiers));
+    }
+    *///?} else {
+    @Override
+    public final boolean keyReleased(int keyCode, int scanCode, int modifiers) {
+        return onKeyRelease(keyCode, scanCode, modifiers);
+    }
+
+    @Override
+    public boolean onKeyRelease(int keyCode, int scanCode, int modifiers) {
+        return super.keyReleased(keyCode, scanCode, modifiers);
+    }
+    //?}
+
+    //Vanilla rendering, for screens that draw their own background
+
+    /**
+     * Renders the slots and the carried item. Before 26.1 this also renders the background and labels,
+     * as Minecraft renders them all in one method there.
+     */
+    protected void renderContents(GuiGraphicsX gx, MousePos mousePos, float partialTick) {
+        //? if >=26.3 {
+        /*extractContents(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
+        extractCarriedItem(gx.graphics(), mousePos.x(), mousePos.y());
+        *///?} elif >=26.1 {
+        /*extractContents(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
+        extractCarriedItem(gx.graphics(), mousePos.x(), mousePos.y());
+        extractSnapbackItem(gx.graphics());
+        *///?} else {
+        super.render(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
+        //?}
+    }
+
+    /**
+     * Renders the tooltip of the hovered slot.
+     */
+    protected void renderSlotTooltip(GuiGraphicsX gx, MousePos mousePos) {
+        //? if >=26.1 {
+        /*extractTooltip(gx.graphics(), mousePos.x(), mousePos.y());
+        *///?} else {
+        renderTooltip(gx.graphics(), mousePos.x(), mousePos.y());
+        //?}
+    }
+
+    //? if <26.1 {
+    public Font getFont() {
+        return font;
     }
     //?}
 }
