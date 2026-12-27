@@ -1,6 +1,13 @@
 package me.alfie.alfinolib.util;
 
-import net.minecraft.resources.Identifier;
+//? if >= 26.1 {
+    import net.minecraft.resources.Identifier;
+//?} else {
+
+  /*import net.minecraft.resources.ResourceLocation;
+
+*///?}
+
 
 /**
  * A cross-platform, cross-version, stable call to {@code ResourceLocation} on older versions
@@ -8,12 +15,16 @@ import net.minecraft.resources.Identifier;
  */
 public record ResourceId(String namespace, String path) {
 
-    /**
-     * @return Converts to Minecraft Identifier/ResourceLocation depending on version.
-     */
-    public Identifier mc() {
-        return Identifier.fromNamespaceAndPath(namespace, path);
-    }
+    //? if >= 26.1 {
+        public Identifier mc() {
+            return Identifier.fromNamespaceAndPath(namespace, path);
+        }
+    //?} else {
+        /*public ResourceLocation mc() {
+            return ResourceLocation.fromNamespaceAndPath(namespace, path);
+        }
+    *///?}
+
 
     public String toString() {
         return namespace + ":" + path;
