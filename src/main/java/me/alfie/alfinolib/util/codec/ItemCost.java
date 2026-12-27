@@ -7,7 +7,11 @@ import me.alfie.alfinolib.networking.codec.StreamCodec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+//? if >=1.21.1 {
+/*import net.minecraft.network.RegistryFriendlyByteBuf;
+*///?} else {
+import net.minecraft.network.FriendlyByteBuf;
+//?}
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -59,7 +63,11 @@ public record ItemCost(ItemCostIngredient ingredient, int count, Optional<ItemDa
         } else if (ingredient instanceof ItemCostIngredient.ItemList l) {
             return List.copyOf(l.items());
         } else if (ingredient instanceof ItemCostIngredient.TagIngredient t) {
-            Optional<HolderSet.Named<Item>> holders = BuiltInRegistries.ITEM.get(t.tag());
+            //? if >=26.1 {
+            /*Optional<HolderSet.Named<Item>> holders = BuiltInRegistries.ITEM.get(t.tag());
+            *///?} else {
+            Optional<HolderSet.Named<Item>> holders = BuiltInRegistries.ITEM.getTag(t.tag());
+            //?}
             if (holders.isEmpty()) {
                 LOGGER.warn("ItemCost: tag '{}' could not be resolved - please wait for TagsUpdated before getting items, returning empty list", t.tag().location());
             }
@@ -72,7 +80,11 @@ public record ItemCost(ItemCostIngredient ingredient, int count, Optional<ItemDa
     public boolean isValid(ItemStack stack) {
         if (!getItems().contains(stack.getItem())) return false;
         if (stack.getCount() < count()) return false;
-        return data().map(d -> Objects.equals(stack.getComponentsPatch(), d.components())).orElse(true);
+        //? if >=1.21.1 {
+        /*return data().map(d -> Objects.equals(stack.getComponentsPatch(), d.components())).orElse(true);
+        *///?} else {
+        return data().map(d -> Objects.equals(stack.getTag(), d.tag())).orElse(true);
+        //?}
     }
 
     /** Shrinks the stack by cost count if valid. Returns true if consumed, false if not. */
@@ -85,9 +97,15 @@ public record ItemCost(ItemCostIngredient ingredient, int count, Optional<ItemDa
     public List<ItemStack> getItemStacks() {
         return getItems().stream()
                 .map(item -> {
-                    return data()
+                    //? if >=1.21.1 {
+                    /*return data()
                             .map(d -> new ItemStack(BuiltInRegistries.ITEM.wrapAsHolder(item), count(), d.components()))
                             .orElseGet(() -> new ItemStack(item, count()));
+                    *///?} else {
+                    ItemStack stack = new ItemStack(item, count());
+                    data().ifPresent(d -> stack.setTag(d.tag().copy()));
+                    return stack;
+                    //?}
                 })
                 .toList();
     }
@@ -98,23 +116,42 @@ public record ItemCost(ItemCostIngredient ingredient, int count, Optional<ItemDa
             instance.group(
                     ItemCostIngredient.MAP_CODEC.forGetter(ItemCost::ingredient),
                     Codec.INT.optionalFieldOf("count", 1).forGetter(ItemCost::count),
-                    ItemData.CODEC.optionalFieldOf("components").forGetter(ItemCost::data)
+                    //? if >=1.21.1 {
+                    /*ItemData.CODEC.optionalFieldOf("components").forGetter(ItemCost::data)
+                    *///?} else {
+                    ItemData.CODEC.optionalFieldOf("nbt").forGetter(ItemCost::data)
+                    //?}
             ).apply(instance, ItemCost::new)
     );
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, ItemCost> STREAM_CODEC = StreamCodec.of(
+    //? if >=1.21.1 {
+    /*public static final StreamCodec<RegistryFriendlyByteBuf, ItemCost> STREAM_CODEC = StreamCodec.of(
             ItemCost::encode,
             ItemCost::decode
     );
+    *///?} else {
+    public static final StreamCodec<FriendlyByteBuf, ItemCost> STREAM_CODEC = StreamCodec.of(
+            ItemCost::encode,
+            ItemCost::decode
+    );
+    //?}
 
-    private static void encode(RegistryFriendlyByteBuf buf, ItemCost cost) {
+    //? if >=1.21.1 {
+    /*private static void encode(RegistryFriendlyByteBuf buf, ItemCost cost) {
+    *///?} else {
+    private static void encode(FriendlyByteBuf buf, ItemCost cost) {
+    //?}
         ItemCostIngredient.STREAM_CODEC.encode(buf, cost.ingredient());
         buf.writeVarInt(cost.count());
         buf.writeBoolean(cost.data().isPresent());
         cost.data().ifPresent(data -> ItemData.STREAM_CODEC.encode(buf, data));
     }
 
-    private static ItemCost decode(RegistryFriendlyByteBuf buf) {
+    //? if >=1.21.1 {
+    /*private static ItemCost decode(RegistryFriendlyByteBuf buf) {
+    *///?} else {
+    private static ItemCost decode(FriendlyByteBuf buf) {
+    //?}
         ItemCostIngredient ingredient = ItemCostIngredient.STREAM_CODEC.decode(buf);
         int count = buf.readVarInt();
         Optional<ItemData> data = buf.readBoolean()

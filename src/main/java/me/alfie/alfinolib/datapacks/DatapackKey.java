@@ -2,7 +2,11 @@ package me.alfie.alfinolib.datapacks;
 
 import me.alfie.alfinolib.networking.codec.StreamCodec;
 import me.alfie.alfinolib.util.ResourceId;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+//? if >=1.21.1 {
+/*import net.minecraft.network.RegistryFriendlyByteBuf;
+*///?} else {
+import net.minecraft.network.FriendlyByteBuf;
+//?}
 
 /**
  * This key is used to register datapacks, retrieve data from {@link DataMap} and look up the corresponding {@link ModDatapack}.
@@ -12,15 +16,28 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
  */
 public record DatapackKey<T> (String modid, String directory) {
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, DatapackKey<?>> STREAM_CODEC =
+    //? if >=1.21.1 {
+    /*public static final StreamCodec<RegistryFriendlyByteBuf, DatapackKey<?>> STREAM_CODEC =
             StreamCodec.of(DatapackKey::encode, DatapackKey::decode);
+    *///?} else {
+    public static final StreamCodec<FriendlyByteBuf, DatapackKey<?>> STREAM_CODEC =
+            StreamCodec.of(DatapackKey::encode, DatapackKey::decode);
+    //?}
 
-    private static void encode(RegistryFriendlyByteBuf buf, DatapackKey<?> datapackKey) {
+    //? if >=1.21.1 {
+    /*private static void encode(RegistryFriendlyByteBuf buf, DatapackKey<?> datapackKey) {
+    *///?} else {
+    private static void encode(FriendlyByteBuf buf, DatapackKey<?> datapackKey) {
+    //?}
         buf.writeUtf(datapackKey.modid());
         buf.writeUtf(datapackKey.directory());
     }
 
-    private static DatapackKey<?> decode(RegistryFriendlyByteBuf buf) {
+    //? if >=1.21.1 {
+    /*private static DatapackKey<?> decode(RegistryFriendlyByteBuf buf) {
+    *///?} else {
+    private static DatapackKey<?> decode(FriendlyByteBuf buf) {
+    //?}
         String modid = buf.readUtf();
         String dir = buf.readUtf();
         return new DatapackKey<>(modid, dir);

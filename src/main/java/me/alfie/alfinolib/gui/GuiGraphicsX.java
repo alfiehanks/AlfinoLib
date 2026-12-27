@@ -1,7 +1,11 @@
 package me.alfie.alfinolib.gui;
 
 import me.alfie.alfinolib.gui.util.GuiGraphicsApi;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+//? if >=26.1 {
+/*import net.minecraft.client.gui.GuiGraphicsExtractor;
+*///?} else {
+import net.minecraft.client.gui.GuiGraphics;
+//?}
 
 /**
  * Stands for GuiGraphicsX-Platform: A cross-platform, cross-version, stable call to {@code GuiGraphics} on older versions
@@ -10,6 +14,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
  *
  * @see GuiGraphicsApi
  */
-public record GuiGraphicsX(GuiGraphicsExtractor graphics) {
+//? if >=26.1 {
+/*public record GuiGraphicsX(GuiGraphicsExtractor graphics) {
+*///?} else {
+public record GuiGraphicsX(GuiGraphics graphics) {
+//?}
 
 }

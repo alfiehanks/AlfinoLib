@@ -7,11 +7,21 @@ import me.alfie.alfinolib.datapacks.ModDatapack;
 import me.alfie.alfinolib.datapacks.server.ServerDatapackRegistry;
 import me.alfie.alfinolib.util.ResourceId;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import org.jetbrains.annotations.NotNull;
+//? if >=26.1 {
+/*import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+*///?} elif 1.21.1 {
+/*import com.google.gson.JsonElement;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+*///?} elif 1.20.1 {
+import com.google.gson.JsonElement;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.event.AddReloadListenerEvent;
+//?}
 
 import java.util.Map;
 
@@ -32,12 +42,20 @@ public class TestDatapack extends ModDatapack<TestData, TestData> {
     }
 
     @Override
-    protected void apply(@NotNull Map<Identifier, TestData> map, @NotNull ResourceManager resourceManager, @NotNull ProfilerFiller profilerFiller) {
+    //? if >=26.1 {
+    /*protected void apply(@NotNull Map<Identifier, TestData> map, @NotNull ResourceManager resourceManager, @NotNull ProfilerFiller profilerFiller) {
+    *///?} else {
+    protected void apply(@NotNull Map<ResourceLocation, JsonElement> map, @NotNull ResourceManager resourceManager, @NotNull ProfilerFiller profilerFiller) {
+    //?}
         ResourceId key = new ResourceId(AlfinoLib.MODID, "test_datapack");
         data = parseOrDefault(map.get(key.mc()), new TestData("This string is the default if no data has loaded - datapack is not loaded for %s"));
     }
 
-    public static void register(AddServerReloadListenersEvent event) {
+    //? if >=26.1 {
+    /*public static void register(AddServerReloadListenersEvent event) {
+    *///?} else {
+    public static void register(AddReloadListenerEvent event) {
+    //?}
         ServerDatapackRegistry.register(event, () -> new TestDatapack(event.getRegistryAccess()));
     }
 }

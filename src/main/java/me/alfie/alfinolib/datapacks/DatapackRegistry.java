@@ -2,8 +2,18 @@ package me.alfie.alfinolib.datapacks;
 
 import me.alfie.alfinolib.datapacks.server.ServerDatapackRegistry;
 import net.minecraft.core.RegistryAccess;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+
+
+//? if >= 26.1 {
+    /*import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+    import net.neoforged.neoforge.common.NeoForge;
+*///?} elif 1.21.1 {
+     /*import net.neoforged.neoforge.event.AddReloadListenerEvent;
+    import net.neoforged.neoforge.common.NeoForge;
+*///?} elif 1.20.1 {
+    import net.minecraftforge.common.MinecraftForge;
+    import net.minecraftforge.event.AddReloadListenerEvent;
+//?}
 
 import java.util.HashMap;
 import java.util.Map;
@@ -27,12 +37,31 @@ public class DatapackRegistry {
             );
         }
 
-        NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) -> {
-            ServerDatapackRegistry.register(
-                    event,
-                    () -> factory.apply(event.getRegistryAccess())
-            );
-        });
+        //?if >= 26.1 {
+            /*NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) -> {
+                ServerDatapackRegistry.register(
+                        event,
+                        () -> factory.apply(event.getRegistryAccess())
+                );
+            });
+        *///?} elif 1.21.1 {
+            
+                /*NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> {
+                    ServerDatapackRegistry.register(
+                            event,
+                            () -> factory.apply(event.getRegistryAccess())
+                    );
+                });
+             
+        *///?} elif 1.20.1 {
+            MinecraftForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> {
+                ServerDatapackRegistry.register(
+                        event,
+                        () -> factory.apply(event.getRegistryAccess())
+                );
+            });
+        //?}
+
     }
 
     public static void clear() {

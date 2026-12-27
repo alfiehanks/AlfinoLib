@@ -5,7 +5,11 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import me.alfie.alfinolib.networking.codec.CommonCodecs;
 import me.alfie.alfinolib.networking.codec.StreamCodec;
 import me.alfie.alfinolib.networking.codec.StreamCodecBuilder;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+//? if >=1.21.1 {
+/*import net.minecraft.network.RegistryFriendlyByteBuf;
+*///?} else {
+import net.minecraft.network.FriendlyByteBuf;
+//?}
 
 /**
  * Test data example that holds a string and an int
@@ -18,7 +22,13 @@ public record TestData(String testString) {
             ).apply(testDataInstance, TestData::new)
     );
 
-    static final StreamCodec<RegistryFriendlyByteBuf, TestData> STREAM_CODEC = StreamCodecBuilder.<RegistryFriendlyByteBuf, TestData>create()
+    //? if >=1.21.1 {
+    /*static final StreamCodec<RegistryFriendlyByteBuf, TestData> STREAM_CODEC = StreamCodecBuilder.<RegistryFriendlyByteBuf, TestData>create()
             .add(CommonCodecs.STRING, TestData::testString)
             .build(TestData::new);
+    *///?} else {
+    static final StreamCodec<FriendlyByteBuf, TestData> STREAM_CODEC = StreamCodecBuilder.<FriendlyByteBuf, TestData>create()
+            .add(CommonCodecs.STRING, TestData::testString)
+            .build(TestData::new);
+    //?}
 }

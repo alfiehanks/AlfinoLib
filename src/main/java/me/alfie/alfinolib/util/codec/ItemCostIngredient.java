@@ -2,14 +2,22 @@ package me.alfie.alfinolib.util.codec;
 
 import com.mojang.serialization.*;
 import me.alfie.alfinolib.networking.codec.StreamCodec;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+//? if >=26.1 {
+/*import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+*///?} elif 1.21.1 {
+/*import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+*///?} elif 1.20.1 {
+import net.minecraft.resources.ResourceLocation;
+import net.minecraftforge.registries.ForgeRegistries;
+//?}
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,9 +38,19 @@ public sealed interface ItemCostIngredient
 
     // ---- codecs ----
 
-    Codec<Item> ITEM_CODEC = BuiltInRegistries.ITEM.byNameCodec();
+    //? if >=26.1 {
+    /*Codec<Item> ITEM_CODEC = BuiltInRegistries.ITEM.byNameCodec();
     Codec<TagKey<Item>> TAG_KEY_CODEC = Identifier.CODEC
             .xmap(rl -> TagKey.create(Registries.ITEM, rl), TagKey::location);
+    *///?} elif 1.21.1 {
+    /*Codec<Item> ITEM_CODEC = BuiltInRegistries.ITEM.byNameCodec();
+    Codec<TagKey<Item>> TAG_KEY_CODEC = ResourceLocation.CODEC
+            .xmap(rl -> TagKey.create(Registries.ITEM, rl), TagKey::location);
+    *///?} elif 1.20.1 {
+    Codec<Item> ITEM_CODEC = ForgeRegistries.ITEMS.getCodec();
+    Codec<TagKey<Item>> TAG_KEY_CODEC = ResourceLocation.CODEC
+            .xmap(rl -> TagKey.create(Registries.ITEM, rl), TagKey::location);
+    //?}
 
     /**
      * Inlinable map codec — the three keys ("item", "items", "tag") are written directly
@@ -73,7 +91,8 @@ public sealed interface ItemCostIngredient
         }
     };
 
-    StreamCodec<FriendlyByteBuf, ItemCostIngredient> STREAM_CODEC = StreamCodec.of(
+    //? if >=26.1 {
+    /*StreamCodec<FriendlyByteBuf, ItemCostIngredient> STREAM_CODEC = StreamCodec.of(
             (buf, ingredient) -> {
                 if (ingredient instanceof SingleItem s) {
                     buf.writeByte(0);
@@ -106,4 +125,77 @@ public sealed interface ItemCostIngredient
                 throw new IllegalStateException("Unknown ingredient type byte: " + type);
             }
     );
+    *///?} elif 1.21.1 {
+    /*StreamCodec<FriendlyByteBuf, ItemCostIngredient> STREAM_CODEC = StreamCodec.of(
+            (buf, ingredient) -> {
+                if (ingredient instanceof SingleItem s) {
+                    buf.writeByte(0);
+                    buf.writeResourceLocation(BuiltInRegistries.ITEM.getKey(s.item()));
+                } else if (ingredient instanceof ItemList l) {
+                    buf.writeByte(1);
+                    buf.writeVarInt(l.items().size());
+                    for (Item item : l.items()) {
+                        buf.writeResourceLocation(BuiltInRegistries.ITEM.getKey(item));
+                    }
+                } else if (ingredient instanceof TagIngredient t) {
+                    buf.writeByte(2);
+                    buf.writeResourceLocation(t.tag().location());
+                }
+            },
+            buf -> {
+                byte type = buf.readByte();
+                if (type == 0) {
+                    Item item = BuiltInRegistries.ITEM.get(buf.readResourceLocation());
+                    return new SingleItem(item != null ? item : Items.AIR);
+                } else if (type == 1) {
+                    int size = buf.readVarInt();
+                    List<Item> items = new ArrayList<>(size);
+                    for (int i = 0; i < size; i++) {
+                        Item item = BuiltInRegistries.ITEM.get(buf.readResourceLocation());
+                        items.add(item != null ? item : Items.AIR);
+                    }
+                    return new ItemList(items);
+                } else if (type == 2) {
+                    return new TagIngredient(TagKey.create(Registries.ITEM, buf.readResourceLocation()));
+                }
+                throw new IllegalStateException("Unknown ingredient type byte: " + type);
+            }
+    );
+    *///?} elif 1.20.1 {
+    StreamCodec<FriendlyByteBuf, ItemCostIngredient> STREAM_CODEC = StreamCodec.of(
+            (buf, ingredient) -> {
+                if (ingredient instanceof SingleItem s) {
+                    buf.writeByte(0);
+                    buf.writeResourceLocation(ForgeRegistries.ITEMS.getKey(s.item()));
+                } else if (ingredient instanceof ItemList l) {
+                    buf.writeByte(1);
+                    buf.writeVarInt(l.items().size());
+                    for (Item item : l.items()) {
+                        buf.writeResourceLocation(ForgeRegistries.ITEMS.getKey(item));
+                    }
+                } else if (ingredient instanceof TagIngredient t) {
+                    buf.writeByte(2);
+                    buf.writeResourceLocation(t.tag().location());
+                }
+            },
+            buf -> {
+                byte type = buf.readByte();
+                if (type == 0) {
+                    Item item = ForgeRegistries.ITEMS.getValue(buf.readResourceLocation());
+                    return new SingleItem(item != null ? item : Items.AIR);
+                } else if (type == 1) {
+                    int size = buf.readVarInt();
+                    List<Item> items = new ArrayList<>(size);
+                    for (int i = 0; i < size; i++) {
+                        Item item = ForgeRegistries.ITEMS.getValue(buf.readResourceLocation());
+                        items.add(item != null ? item : Items.AIR);
+                    }
+                    return new ItemList(items);
+                } else if (type == 2) {
+                    return new TagIngredient(TagKey.create(Registries.ITEM, buf.readResourceLocation()));
+                }
+                throw new IllegalStateException("Unknown ingredient type byte: " + type);
+            }
+    );
+    //?}
 }

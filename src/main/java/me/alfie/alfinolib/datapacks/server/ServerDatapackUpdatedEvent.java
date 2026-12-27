@@ -2,7 +2,11 @@ package me.alfie.alfinolib.datapacks.server;
 
 import me.alfie.alfinolib.datapacks.DataMap;
 import net.minecraft.server.MinecraftServer;
-import net.neoforged.bus.api.Event;
+//? if >=1.21.1 {
+/*import net.neoforged.bus.api.Event;
+*///?} else {
+import net.minecraftforge.eventbus.api.Event;
+//?}
 
 /**
  * Event that fires after {@link ServerDatapackManager} finishes pulling data and has built the {@link DataMap}.

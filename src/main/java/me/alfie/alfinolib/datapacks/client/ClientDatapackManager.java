@@ -5,21 +5,32 @@ import me.alfie.alfinolib.datapacks.DataMap;
 import me.alfie.alfinolib.datapacks.DatapackKey;
 import me.alfie.alfinolib.datapacks.Datapacks;
 import net.minecraft.client.Minecraft;
-import net.neoforged.api.distmarker.Dist;
+//? if >=1.21.1 {
+/*import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.common.NeoForge;
+*///?} else {
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
+import net.minecraftforge.common.MinecraftForge;
+//?}
 
 import java.util.HashMap;
 
-@Mod(value = AlfinoLib.MODID, dist = Dist.CLIENT)
+//? if >=1.21.1 {
+/*@Mod(value = AlfinoLib.MODID, dist = Dist.CLIENT)
+*///?}
 public class ClientDatapackManager {
 
     private static DataMap dataMap = new DataMap(new HashMap<>());
 
     public static void setDataMap(DataMap newDataMap) {
         dataMap = newDataMap;
-        NeoForge.EVENT_BUS.post(new ClientDatapackUpdatedEvent(Minecraft.getInstance().player));
+        //? if >=1.21.1 {
+        /*NeoForge.EVENT_BUS.post(new ClientDatapackUpdatedEvent(Minecraft.getInstance().player));
+        *///?} else {
+        MinecraftForge.EVENT_BUS.post(new ClientDatapackUpdatedEvent(Minecraft.getInstance().player));
+        //?}
     }
 
     public static void onServerLeave(ClientPlayerNetworkEvent.LoggingOut event) {
