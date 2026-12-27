@@ -17,6 +17,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import org.lwjgl.glfw.GLFW;
 //?}
+//? if >=26.1.2 {
+/*import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.common.NeoForge;
+*///?}
 
 /**
  * A cross-platform, cross-version AbstractContainerScreen with stable method names/signatures.
@@ -361,10 +365,18 @@ public abstract class CommonAbstractContainerScreen<T extends AbstractContainerM
      * as Minecraft renders them all in one method there.
      */
     protected void renderContents(GuiGraphicsX gx, MousePos mousePos, float partialTick) {
+        // Matches AbstractContainerScreen.extractRenderState, without the tooltip. From 26.1.2 NeoForge posts
+        // ScreenEvent.Render.Foreground in it, which JEI draws its overlay in, so that is posted here too.
         //? if >=26.3 {
         /*extractContents(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
+        NeoForge.EVENT_BUS.post(new ScreenEvent.Render.Foreground(this, gx.graphics(), mousePos.x(), mousePos.y(), partialTick));
         extractCarriedItem(gx.graphics(), mousePos.x(), mousePos.y());
-        *///?} elif >=26.1 {
+        *///?} elif >=26.1.2 {
+        /*extractContents(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
+        NeoForge.EVENT_BUS.post(new ScreenEvent.Render.Foreground(this, gx.graphics(), mousePos.x(), mousePos.y(), partialTick));
+        extractCarriedItem(gx.graphics(), mousePos.x(), mousePos.y());
+        extractSnapbackItem(gx.graphics());
+        *///?} elif 26.1 {
         /*extractContents(gx.graphics(), mousePos.x(), mousePos.y(), partialTick);
         extractCarriedItem(gx.graphics(), mousePos.x(), mousePos.y());
         extractSnapbackItem(gx.graphics());
