@@ -20,11 +20,12 @@ public class NetworkRegisterEvent extends Event implements IModBusEvent {
     //? if >=1.21.1 {
     /*private final PayloadRegistrar registrar;
 
-    NetworkRegisterEvent(PayloadRegistrar registrar) {
+    public NetworkRegisterEvent(PayloadRegistrar registrar) {
         this.registrar = registrar;
     }
     *///?} else {
-    NetworkRegisterEvent() {
+    // Public, as Forge's event bus creates an instance with it when a listener is added
+    public NetworkRegisterEvent() {
     }
     //?}
 
