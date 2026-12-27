@@ -1,23 +1,17 @@
 package me.alfie.alfinolib.datapacks;
 
 import me.alfie.alfinolib.datapacks.server.ServerDatapackRegistry;
-//? if >=26.3 {
-/*import net.minecraft.core.HolderLookup;
-*///?} else {
-import net.minecraft.core.RegistryAccess;
-//?}
-
-
-//? if >= 26.1 {
-    import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
-    import net.neoforged.neoforge.common.NeoForge;
-//?} elif 1.21.1 {
-     /*import net.neoforged.neoforge.event.AddReloadListenerEvent;
-    import net.neoforged.neoforge.common.NeoForge;
+import net.minecraft.core.HolderLookup;
+//? if >=26.1 {
+/*import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
+*///?} elif 1.21.1 {
+/*import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 *///?} elif 1.20.1 {
-    /*import net.minecraftforge.common.MinecraftForge;
-    import net.minecraftforge.event.AddReloadListenerEvent;
-*///?}
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.AddReloadListenerEvent;
+//?}
 
 import java.util.HashMap;
 import java.util.Map;
@@ -32,11 +26,12 @@ public class DatapackRegistry {
 
     private static final Map<DatapackKey<?>, DatapackDefinition<?>> DEFINITIONS = new HashMap<>();
 
-    //? if >=26.3 {
-    /*public static <A, B, D extends ModDatapack<A, B>> void register(DatapackDefinition<B> definition, Function<HolderLookup.Provider, D> factory) {
-    *///?} else {
-    public static <A, B, D extends ModDatapack<A, B>> void register(DatapackDefinition<B> definition, Function<RegistryAccess, D> factory) {
-    //?}
+    /**
+     * Registers a datapack. Call this when your mod loads.
+     * @param definition the datapack's key and how its data is sent to the client
+     * @param factory creates the datapack on every reload, from the server's registries
+     */
+    public static <A, B, D extends ModDatapack<A, B>> void register(DatapackDefinition<B> definition, Function<HolderLookup.Provider, D> factory) {
         DatapackDefinition<?> existing = DEFINITIONS.put(definition.key(), definition);
 
         if(existing != null) {
@@ -46,37 +41,30 @@ public class DatapackRegistry {
         }
 
         //? if >=26.3 {
-            /*NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) -> {
-                ServerDatapackRegistry.register(
-                        event,
-                        () -> factory.apply(event.getServerResources().getRegistryLookup())
-                );
-            });
-        *///?} elif >= 26.1 {
-            NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) -> {
-                ServerDatapackRegistry.register(
-                        event,
-                        () -> factory.apply(event.getRegistryAccess())
-                );
-            });
-        //?} elif 1.21.1 {
-            
-                /*NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> {
-                    ServerDatapackRegistry.register(
-                            event,
-                            () -> factory.apply(event.getRegistryAccess())
-                    );
-                });
-             
+        /*NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) -> {
+            D datapack = factory.apply(event.getServerResources().getRegistryLookup());
+            ServerDatapackRegistry.register(datapack);
+            event.addListener(datapack.key().id().mc(), datapack);
+        });
+        *///?} elif >=26.1 {
+        /*NeoForge.EVENT_BUS.addListener((AddServerReloadListenersEvent event) -> {
+            D datapack = factory.apply(event.getRegistryAccess());
+            ServerDatapackRegistry.register(datapack);
+            event.addListener(datapack.key().id().mc(), datapack);
+        });
+        *///?} elif 1.21.1 {
+        /*NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> {
+            D datapack = factory.apply(event.getRegistryAccess());
+            ServerDatapackRegistry.register(datapack);
+            event.addListener(datapack);
+        });
         *///?} elif 1.20.1 {
-            /*MinecraftForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> {
-                ServerDatapackRegistry.register(
-                        event,
-                        () -> factory.apply(event.getRegistryAccess())
-                );
-            });
-        *///?}
-
+        MinecraftForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> {
+            D datapack = factory.apply(event.getRegistryAccess());
+            ServerDatapackRegistry.register(datapack);
+            event.addListener(datapack);
+        });
+        //?}
     }
 
     public static void clear() {

@@ -13,9 +13,9 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 //? if >=26.1 {
-import net.minecraft.server.permissions.PermissionCheck;
+/*import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
-//?}
+*///?}
 
 public class CheckDatapackSyncCommand implements ModCommand {
 
@@ -24,10 +24,10 @@ public class CheckDatapackSyncCommand implements ModCommand {
         dispatcher.register(
                 Commands.literal(AlfinoLib.MODID)
                         //? if >=26.1 {
-                        .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
-                        //?} else {
-                        /*.requires(source -> source.hasPermission(2))
-                        *///?}
+                        /*.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                        *///?} else {
+                        .requires(source -> source.hasPermission(2))
+                        //?}
                         .then(Commands.literal("debug")
                             .then(Commands.literal("checkDatapackSync")
                                     .then(Commands.argument("side", StringArgumentType.word())

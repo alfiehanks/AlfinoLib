@@ -4,11 +4,10 @@ import me.alfie.alfinolib.gui.util.MousePos;
 
 public interface ScreenEventListener {
 
-    //? if >=26.1 {
+    /**
+     * @param modifiers GLFW modifier flags held during the click, e.g. {@code GLFW.GLFW_MOD_SHIFT}
+     */
     default boolean onMouseClick(MousePos mousePos, int button, int modifiers) {
-    //?} else {
-    /*default boolean onMouseClick(MousePos mousePos, int button) {
-    *///?}
         return false;
     }
 
