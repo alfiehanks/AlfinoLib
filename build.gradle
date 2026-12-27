@@ -157,11 +157,14 @@ if (isForge) {
         )
     }
 } else {
-    // NeoForge reads META-INF/neoforge.mods.toml, generated from src/main/templates
+    // NeoForge reads META-INF/neoforge.mods.toml, generated from the templates.
+    // A version's own versions/<version>/src/main/templates is used over the shared src/main/templates.
+    def templates = file('src/main/templates').isDirectory() ? file('src/main/templates') : rootProject.file('src/main/templates')
+
     def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
         inputs.properties replaceProperties
         expand replaceProperties
-        from rootProject.file('src/main/templates')
+        from templates
         into 'build/generated/sources/modMetadata'
     }
 
@@ -175,6 +178,7 @@ if (isForge) {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
+            artifactId = "${mod_id}-${project.name}" // e.g. alfinolib-1.21.1-neoforge
             from components.java
         }
     }
