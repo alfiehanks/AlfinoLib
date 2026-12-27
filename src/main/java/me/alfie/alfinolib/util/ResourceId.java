@@ -1,5 +1,7 @@
 package me.alfie.alfinolib.util;
 
+import net.minecraft.resources.ResourceKey;
+
 //? if >= 26.1 {
     /*import net.minecraft.resources.Identifier;
 *///?} else {
@@ -25,6 +27,17 @@ public record ResourceId(String namespace, String path) {
         }
     //?}
 
+
+    /**
+     * The id of a registry entry's key, e.g. {@code minecraft:sharpness}.
+     */
+    public static ResourceId of(ResourceKey<?> key) {
+        //? if >=26.1 {
+        /*return parse(key.identifier().toString());
+        *///?} else {
+        return parse(key.location().toString());
+        //?}
+    }
 
     public String toString() {
         return namespace + ":" + path;
